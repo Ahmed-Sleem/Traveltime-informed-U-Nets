@@ -1,0 +1,635 @@
+==============================================================================================================
+SEISMIC POC · CELL 03 · MODEL ZOO AT A FAIR BUDGET · 2026-12-04 16:19:10 · SMOKE=False · devices ['cuda:0', 'cuda:1'] · work=/kaggle/working
+FULL RECORD FILE (everything, appended as it happens): /kaggle/working/CELL03_FULL_RECORD.txt   | console below = progress + quick results only
+==============================================================================================================
+  MODEL_TABLE M0 L:  1,950,216 params | preset {'ch': (32, 64, 128, 256)}
+  MODEL_TABLE M3 L:  1,877,350 params | preset {'enc': (24, 48, 96), 'd': 192, 'layers': 3}
+  MODEL_TABLE M4 L:  1,928,558 params | preset {'enc': (24, 48, 96), 'd': 216, 'blocks': 4}
+PLAN: 3 training runs at 16000 steps each = M4 (size L, N=6000, seed 0) + M0 (size L, N=6000, seed 0) + M3 (size L, N=6000, seed 0) | run order ['M4', 'M0', 'M3'] (longest first) | + 3 Tier-2 evaluations on ['CurveVel_A', 'FlatFault_A', 'CurveFault_A', 'FlatVel_B'] + 3 timings + baselines | estimate [UNVERIFIED]: per-GPU loads [121.0, 107.0] min → ≈ 121 min of training on 2 GPU(s), ≈ 141 min with the data phase (budget 180 min)
+
+[DATA] list_files   (elapsed 0.0 min)
+[ETA] list_files DONE in 0.0 min | elapsed 0.0/180 min | cache 1 records | remaining 66 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 656.0 MB
+
+[DATA] download_FlatVel_A_n1   (elapsed 0.0 min)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FlatVel_A/data/data1.npy: reconstructing file: 100%
+  700MB /  700MB, 60.6MB/s  
+FlatVel_A/data/data1.npy: downloading bytes: 
+  569MB, 48.6MB/s  
+FlatVel_A/model/model1.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  947kB/s  
+FlatVel_A/model/model1.npy: downloading bytes: 
+ 56.9kB, 5.50kB/s  
+[ETA] download_FlatVel_A_n1 DONE in 0.1 min | elapsed 0.1/180 min | cache 2 records | remaining 65 jobs ≈ 5 min on one device (÷2 for parallel) | peak RSS 977.0 MB
+
+[DATA] process_FlatVel_A_n1   (elapsed 0.1 min)
+  FlatVel_A n=1: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 41.9, 49.9] | zero-scale 0 | shards 185 MB | raw deleted True | free 20.0 GB
+[ETA] process_FlatVel_A_n1 DONE in 0.1 min | elapsed 0.2/180 min | cache 3 records | remaining 64 jobs ≈ 4 min on one device (÷2 for parallel) | peak RSS 1569.0 MB
+
+[DATA] show_FlatVel_A_n1   (elapsed 0.2 min)
+[ETA] show_FlatVel_A_n1 DONE in 0.0 min | elapsed 0.2/180 min | cache 4 records | remaining 63 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1569.0 MB
+
+[DATA] download_FlatVel_A_n2   (elapsed 0.2 min)
+FlatVel_A/data/data2.npy: reconstructing file: 100%
+  700MB /  700MB, 62.7MB/s  
+FlatVel_A/data/data2.npy: downloading bytes: 
+  570MB, 50.2MB/s  
+FlatVel_A/model/model2.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  944kB/s  
+FlatVel_A/model/model2.npy: downloading bytes: 
+ 56.7kB, 5.47kB/s  
+[ETA] download_FlatVel_A_n2 DONE in 0.1 min | elapsed 0.3/180 min | cache 5 records | remaining 62 jobs ≈ 4 min on one device (÷2 for parallel) | peak RSS 1569.0 MB
+
+[DATA] process_FlatVel_A_n2   (elapsed 0.3 min)
+  FlatVel_A n=2: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42.1, 50.3] | zero-scale 0 | shards 185 MB | raw deleted True | free 19.9 GB
+[ETA] process_FlatVel_A_n2 DONE in 0.1 min | elapsed 0.3/180 min | cache 6 records | remaining 61 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1602.0 MB
+
+[DATA] show_FlatVel_A_n2   (elapsed 0.3 min)
+[ETA] show_FlatVel_A_n2 DONE in 0.0 min | elapsed 0.3/180 min | cache 7 records | remaining 60 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1602.0 MB
+
+[DATA] download_FlatVel_A_n3   (elapsed 0.3 min)
+FlatVel_A/data/data3.npy: reconstructing file: 100%
+  700MB /  700MB, 63.7MB/s  
+FlatVel_A/data/data3.npy: downloading bytes: 
+  572MB, 51.3MB/s  
+FlatVel_A/model/model3.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  943kB/s  
+FlatVel_A/model/model3.npy: downloading bytes: 
+ 56.5kB, 5.43kB/s  
+[ETA] download_FlatVel_A_n3 DONE in 0.1 min | elapsed 0.4/180 min | cache 8 records | remaining 59 jobs ≈ 4 min on one device (÷2 for parallel) | peak RSS 1602.0 MB
+
+[DATA] process_FlatVel_A_n3   (elapsed 0.4 min)
+  FlatVel_A n=3: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42, 50.2] | zero-scale 0 | shards 185 MB | raw deleted True | free 19.7 GB
+[ETA] process_FlatVel_A_n3 DONE in 0.1 min | elapsed 0.5/180 min | cache 9 records | remaining 58 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1615.0 MB
+
+[DATA] show_FlatVel_A_n3   (elapsed 0.5 min)
+[ETA] show_FlatVel_A_n3 DONE in 0.0 min | elapsed 0.5/180 min | cache 10 records | remaining 57 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1615.0 MB
+
+[DATA] download_FlatVel_A_n4   (elapsed 0.5 min)
+FlatVel_A/data/data4.npy: reconstructing file: 100%
+  700MB /  700MB, 64.1MB/s  
+FlatVel_A/data/data4.npy: downloading bytes: 
+  572MB, 51.5MB/s  
+FlatVel_A/model/model4.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  950kB/s  
+FlatVel_A/model/model4.npy: downloading bytes: 
+ 56.8kB, 5.51kB/s  
+[ETA] download_FlatVel_A_n4 DONE in 0.1 min | elapsed 0.6/180 min | cache 11 records | remaining 56 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1615.0 MB
+
+[DATA] process_FlatVel_A_n4   (elapsed 0.6 min)
+  FlatVel_A n=4: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 41.9, 51.1] | zero-scale 0 | shards 185 MB | raw deleted True | free 19.5 GB
+[ETA] process_FlatVel_A_n4 DONE in 0.1 min | elapsed 0.6/180 min | cache 12 records | remaining 55 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1643.0 MB
+
+[DATA] show_FlatVel_A_n4   (elapsed 0.6 min)
+[ETA] show_FlatVel_A_n4 DONE in 0.0 min | elapsed 0.6/180 min | cache 13 records | remaining 54 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1643.0 MB
+
+[DATA] download_FlatVel_A_n5   (elapsed 0.6 min)
+FlatVel_A/data/data5.npy: reconstructing file: 100%
+  700MB /  700MB, 64.1MB/s  
+FlatVel_A/data/data5.npy: downloading bytes: 
+  570MB, 51.5MB/s  
+FlatVel_A/model/model5.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  951kB/s  
+FlatVel_A/model/model5.npy: downloading bytes: 
+ 56.7kB, 5.50kB/s  
+[ETA] download_FlatVel_A_n5 DONE in 0.1 min | elapsed 0.7/180 min | cache 14 records | remaining 53 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1643.0 MB
+
+[DATA] process_FlatVel_A_n5   (elapsed 0.7 min)
+  FlatVel_A n=5: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 41.9, 49.1] | zero-scale 0 | shards 185 MB | raw deleted True | free 19.3 GB
+[ETA] process_FlatVel_A_n5 DONE in 0.1 min | elapsed 0.8/180 min | cache 15 records | remaining 52 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1645.0 MB
+
+[DATA] show_FlatVel_A_n5   (elapsed 0.8 min)
+[ETA] show_FlatVel_A_n5 DONE in 0.0 min | elapsed 0.8/180 min | cache 16 records | remaining 51 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1645.0 MB
+
+[DATA] download_FlatVel_A_n6   (elapsed 0.8 min)
+FlatVel_A/data/data6.npy: reconstructing file: 100%
+  700MB /  700MB, 62.7MB/s  
+FlatVel_A/data/data6.npy: downloading bytes: 
+  570MB, 50.9MB/s  
+FlatVel_A/model/model6.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  946kB/s  
+FlatVel_A/model/model6.npy: downloading bytes: 
+ 56.6kB, 5.46kB/s  
+[ETA] download_FlatVel_A_n6 DONE in 0.1 min | elapsed 0.9/180 min | cache 17 records | remaining 50 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1645.0 MB
+
+[DATA] process_FlatVel_A_n6   (elapsed 0.9 min)
+  FlatVel_A n=6: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42.1, 50.4] | zero-scale 0 | shards 185 MB | raw deleted True | free 19.1 GB
+[ETA] process_FlatVel_A_n6 DONE in 0.1 min | elapsed 0.9/180 min | cache 18 records | remaining 49 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] show_FlatVel_A_n6   (elapsed 0.9 min)
+[ETA] show_FlatVel_A_n6 DONE in 0.0 min | elapsed 0.9/180 min | cache 19 records | remaining 48 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] download_FlatVel_A_n7   (elapsed 0.9 min)
+FlatVel_A/data/data7.npy: reconstructing file: 100%
+  700MB /  700MB, 63.9MB/s  
+FlatVel_A/data/data7.npy: downloading bytes: 
+  573MB, 50.1MB/s  
+FlatVel_A/model/model7.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  947kB/s  
+FlatVel_A/model/model7.npy: downloading bytes: 
+ 56.5kB, 5.46kB/s  
+[ETA] download_FlatVel_A_n7 DONE in 0.1 min | elapsed 1.0/180 min | cache 20 records | remaining 47 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] process_FlatVel_A_n7   (elapsed 1.0 min)
+  FlatVel_A n=7: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42.2, 50] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.9 GB
+[ETA] process_FlatVel_A_n7 DONE in 0.1 min | elapsed 1.1/180 min | cache 21 records | remaining 46 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] show_FlatVel_A_n7   (elapsed 1.1 min)
+[ETA] show_FlatVel_A_n7 DONE in 0.0 min | elapsed 1.1/180 min | cache 22 records | remaining 45 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] download_FlatVel_A_n8   (elapsed 1.1 min)
+FlatVel_A/data/data8.npy: reconstructing file: 100%
+  700MB /  700MB, 58.0MB/s  
+FlatVel_A/data/data8.npy: downloading bytes: 
+  570MB, 43.3MB/s  
+FlatVel_A/model/model8.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  948kB/s  
+FlatVel_A/model/model8.npy: downloading bytes: 
+ 56.5kB, 5.46kB/s  
+[ETA] download_FlatVel_A_n8 DONE in 0.1 min | elapsed 1.2/180 min | cache 23 records | remaining 44 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] process_FlatVel_A_n8   (elapsed 1.2 min)
+  FlatVel_A n=8: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 41.9, 48.7] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.7 GB
+[ETA] process_FlatVel_A_n8 DONE in 0.1 min | elapsed 1.3/180 min | cache 24 records | remaining 43 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] show_FlatVel_A_n8   (elapsed 1.3 min)
+[ETA] show_FlatVel_A_n8 DONE in 0.0 min | elapsed 1.3/180 min | cache 25 records | remaining 42 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] download_FlatVel_A_n9   (elapsed 1.3 min)
+FlatVel_A/data/data9.npy: reconstructing file: 100%
+  700MB /  700MB, 64.3MB/s  
+FlatVel_A/data/data9.npy: downloading bytes: 
+  572MB, 50.9MB/s  
+FlatVel_A/model/model9.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  944kB/s  
+FlatVel_A/model/model9.npy: downloading bytes: 
+ 56.6kB, 5.45kB/s  
+[ETA] download_FlatVel_A_n9 DONE in 0.1 min | elapsed 1.4/180 min | cache 26 records | remaining 41 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1646.0 MB
+
+[DATA] process_FlatVel_A_n9   (elapsed 1.4 min)
+  FlatVel_A n=9: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42, 50.2] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.6 GB
+[ETA] process_FlatVel_A_n9 DONE in 0.1 min | elapsed 1.4/180 min | cache 27 records | remaining 40 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1658.0 MB
+
+[DATA] show_FlatVel_A_n9   (elapsed 1.4 min)
+[ETA] show_FlatVel_A_n9 DONE in 0.0 min | elapsed 1.4/180 min | cache 28 records | remaining 39 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1658.0 MB
+
+[DATA] download_FlatVel_A_n10   (elapsed 1.4 min)
+FlatVel_A/data/data10.npy: reconstructing file: 100%
+  700MB /  700MB, 59.9MB/s  
+FlatVel_A/data/data10.npy: downloading bytes: 
+  567MB, 42.4MB/s  
+FlatVel_A/model/model10.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  904kB/s  
+FlatVel_A/model/model10.npy: downloading bytes: 
+ 56.6kB, 5.22kB/s  
+[ETA] download_FlatVel_A_n10 DONE in 0.1 min | elapsed 1.6/180 min | cache 29 records | remaining 38 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1658.0 MB
+
+[DATA] process_FlatVel_A_n10   (elapsed 1.6 min)
+  FlatVel_A n=10: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42.1, 50.2] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.4 GB
+[ETA] process_FlatVel_A_n10 DONE in 0.1 min | elapsed 1.6/180 min | cache 30 records | remaining 37 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1659.0 MB
+
+[DATA] show_FlatVel_A_n10   (elapsed 1.6 min)
+[ETA] show_FlatVel_A_n10 DONE in 0.0 min | elapsed 1.6/180 min | cache 31 records | remaining 36 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1659.0 MB
+
+[DATA] download_FlatVel_A_n11   (elapsed 1.6 min)
+FlatVel_A/data/data11.npy: reconstructing file: 100%
+  700MB /  700MB, 64.3MB/s  
+FlatVel_A/data/data11.npy: downloading bytes: 
+  572MB, 50.9MB/s  
+FlatVel_A/model/model11.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  946kB/s  
+FlatVel_A/model/model11.npy: downloading bytes: 
+ 56.8kB, 5.48kB/s  
+[ETA] download_FlatVel_A_n11 DONE in 0.1 min | elapsed 1.7/180 min | cache 32 records | remaining 35 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1659.0 MB
+
+[DATA] process_FlatVel_A_n11   (elapsed 1.7 min)
+  FlatVel_A n=11: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42, 51.2] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.2 GB
+[ETA] process_FlatVel_A_n11 DONE in 0.1 min | elapsed 1.8/180 min | cache 33 records | remaining 34 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] show_FlatVel_A_n11   (elapsed 1.8 min)
+[ETA] show_FlatVel_A_n11 DONE in 0.0 min | elapsed 1.8/180 min | cache 34 records | remaining 33 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] download_FlatVel_A_n12   (elapsed 1.8 min)
+FlatVel_A/data/data12.npy: reconstructing file: 100%
+  700MB /  700MB, 61.9MB/s  
+FlatVel_A/data/data12.npy: downloading bytes: 
+  570MB, 48.5MB/s  
+FlatVel_A/model/model12.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  944kB/s  
+FlatVel_A/model/model12.npy: downloading bytes: 
+ 56.4kB, 5.43kB/s  
+[ETA] download_FlatVel_A_n12 DONE in 0.1 min | elapsed 1.9/180 min | cache 35 records | remaining 32 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] process_FlatVel_A_n12   (elapsed 1.9 min)
+  FlatVel_A n=12: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42.2, 51.4] | zero-scale 0 | shards 185 MB | raw deleted True | free 18.0 GB
+[ETA] process_FlatVel_A_n12 DONE in 0.1 min | elapsed 1.9/180 min | cache 36 records | remaining 31 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] show_FlatVel_A_n12   (elapsed 1.9 min)
+[ETA] show_FlatVel_A_n12 DONE in 0.0 min | elapsed 1.9/180 min | cache 37 records | remaining 30 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] download_FlatVel_A_n13   (elapsed 1.9 min)
+FlatVel_A/data/data13.npy: reconstructing file: 100%
+  700MB /  700MB, 63.7MB/s  
+FlatVel_A/data/data13.npy: downloading bytes: 
+  571MB, 51.1MB/s  
+FlatVel_A/model/model13.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  948kB/s  
+FlatVel_A/model/model13.npy: downloading bytes: 
+ 56.6kB, 5.47kB/s  
+[ETA] download_FlatVel_A_n13 DONE in 0.1 min | elapsed 2.0/180 min | cache 38 records | remaining 29 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1675.0 MB
+
+[DATA] process_FlatVel_A_n13   (elapsed 2.0 min)
+  FlatVel_A n=13: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 41.9, 49.5] | zero-scale 0 | shards 185 MB | raw deleted True | free 17.8 GB
+[ETA] process_FlatVel_A_n13 DONE in 0.1 min | elapsed 2.1/180 min | cache 39 records | remaining 28 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1676.0 MB
+
+[DATA] show_FlatVel_A_n13   (elapsed 2.1 min)
+[ETA] show_FlatVel_A_n13 DONE in 0.0 min | elapsed 2.1/180 min | cache 40 records | remaining 27 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1676.0 MB
+
+[DATA] download_FlatVel_A_n14   (elapsed 2.1 min)
+FlatVel_A/data/data14.npy: reconstructing file: 100%
+  700MB /  700MB, 63.1MB/s  
+FlatVel_A/data/data14.npy: downloading bytes: 
+  571MB, 49.9MB/s  
+FlatVel_A/model/model14.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  943kB/s  
+FlatVel_A/model/model14.npy: downloading bytes: 
+ 56.2kB, 5.41kB/s  
+[ETA] download_FlatVel_A_n14 DONE in 0.1 min | elapsed 2.2/180 min | cache 41 records | remaining 26 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1676.0 MB
+
+[DATA] process_FlatVel_A_n14   (elapsed 2.2 min)
+  FlatVel_A n=14: processed 500 models → seis (500, 5, 500, 70) float16 | vel (500, 1, 70, 70) | scale [39.2, 42, 49.3] | zero-scale 0 | shards 185 MB | raw deleted True | free 17.6 GB
+[ETA] process_FlatVel_A_n14 DONE in 0.1 min | elapsed 2.2/180 min | cache 42 records | remaining 25 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] show_FlatVel_A_n14   (elapsed 2.2 min)
+[ETA] show_FlatVel_A_n14 DONE in 0.0 min | elapsed 2.2/180 min | cache 43 records | remaining 24 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] download_CurveVel_A_n1   (elapsed 2.2 min)
+CurveVel_A/data/data1.npy: reconstructing file: 100%
+  700MB /  700MB, 64.3MB/s  
+CurveVel_A/data/data1.npy: downloading bytes: 
+  593MB, 53.3MB/s  
+CurveVel_A/model/model1.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  942kB/s  
+CurveVel_A/model/model1.npy: downloading bytes: 
+  878kB, 84.4kB/s  
+[ETA] download_CurveVel_A_n1 DONE in 0.1 min | elapsed 2.3/180 min | cache 44 records | remaining 23 jobs ≈ 2 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] process_CurveVel_A_n1   (elapsed 2.3 min)
+  CurveVel_A n=1: processed 200 models → seis (200, 5, 500, 70) float16 | vel (200, 1, 70, 70) | scale [38.9, 42.2, 51.4] | zero-scale 0 | shards 74 MB | raw deleted True | free 17.6 GB
+[ETA] process_CurveVel_A_n1 DONE in 0.0 min | elapsed 2.3/180 min | cache 45 records | remaining 22 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] show_CurveVel_A_n1   (elapsed 2.3 min)
+[ETA] show_CurveVel_A_n1 DONE in 0.0 min | elapsed 2.3/180 min | cache 46 records | remaining 21 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] download_FlatFault_A_n1   (elapsed 2.3 min)
+FlatFault_A/seis2_1_0.npy: reconstructing file: 100%
+  700MB /  700MB, 55.9MB/s  
+FlatFault_A/seis2_1_0.npy: downloading bytes: 
+  568MB, 38.3MB/s  
+FlatFault_A/vel2_1_0.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  899kB/s  
+FlatFault_A/vel2_1_0.npy: downloading bytes: 
+  947kB, 86.4kB/s  
+[ETA] download_FlatFault_A_n1 DONE in 0.2 min | elapsed 2.6/180 min | cache 47 records | remaining 20 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] process_FlatFault_A_n1   (elapsed 2.6 min)
+  !! ERROR in process_FlatFault_A_n1 (on cuda:0): FileNotFoundError(2, 'No such file or directory')
+                                                                                              ~~~~~~~~~~~^^^^^^^^^^^^^
+       File "/tmp/ipykernel_50/3467453194.py", line 611, in job_process
+         x, v = np.load(dp, mmap_mode="r"), np.load(mp, mmap_mode="r")
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^
+       File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 459, in load
+         fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+     FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/openfwi_raw/FlatFault_A/data/data1.npy'
+[ETA] process_FlatFault_A_n1 ERROR in 0.0 min | elapsed 2.6/180 min | cache 48 records | remaining 20 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] show_FlatFault_A_n1   (elapsed 2.6 min)
+  -- skipped show_FlatFault_A_n1 (on cuda:0): processed shards missing for FlatFault_A file 1 (not cached)
+[ETA] show_FlatFault_A_n1 SKIPPED in 0.0 min | elapsed 2.6/180 min | cache 48 records | remaining 20 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] download_CurveFault_A_n1   (elapsed 2.6 min)
+CurveFault_A/seis2_1_0.npy: reconstructing file: 100%
+  700MB /  700MB, 56.9MB/s  
+CurveFault_A/seis2_1_0.npy: downloading bytes: 
+  574MB, 41.3MB/s  
+CurveFault_A/vel2_1_0.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  902kB/s  
+CurveFault_A/vel2_1_0.npy: downloading bytes: 
+ 1.42MB,  127kB/s  
+[ETA] download_CurveFault_A_n1 DONE in 0.2 min | elapsed 2.8/180 min | cache 49 records | remaining 19 jobs ≈ 3 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] process_CurveFault_A_n1   (elapsed 2.8 min)
+  !! ERROR in process_CurveFault_A_n1 (on cuda:0): FileNotFoundError(2, 'No such file or directory')
+                                                                                              ~~~~~~~~~~~^^^^^^^^^^^^^
+       File "/tmp/ipykernel_50/3467453194.py", line 611, in job_process
+         x, v = np.load(dp, mmap_mode="r"), np.load(mp, mmap_mode="r")
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^
+       File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 459, in load
+         fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+     FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/openfwi_raw/CurveFault_A/data/data1.npy'
+[ETA] process_CurveFault_A_n1 ERROR in 0.0 min | elapsed 2.8/180 min | cache 50 records | remaining 19 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] show_CurveFault_A_n1   (elapsed 2.8 min)
+  -- skipped show_CurveFault_A_n1 (on cuda:0): processed shards missing for CurveFault_A file 1 (not cached)
+[ETA] show_CurveFault_A_n1 SKIPPED in 0.0 min | elapsed 2.8/180 min | cache 50 records | remaining 19 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] download_FlatVel_B_n1   (elapsed 2.8 min)
+FlatVel_B/data/data1.npy: reconstructing file: 100%
+  700MB /  700MB, 64.7MB/s  
+FlatVel_B/data/data1.npy: downloading bytes: 
+  575MB, 51.8MB/s  
+FlatVel_B/model/model1.npy: reconstructing file: 100%
+ 9.80MB / 9.80MB,  944kB/s  
+FlatVel_B/model/model1.npy: downloading bytes: 
+ 57.0kB, 5.48kB/s  
+[ETA] download_FlatVel_B_n1 DONE in 0.1 min | elapsed 2.9/180 min | cache 51 records | remaining 18 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] process_FlatVel_B_n1   (elapsed 2.9 min)
+  FlatVel_B n=1: processed 200 models → seis (200, 5, 500, 70) float16 | vel (200, 1, 70, 70) | scale [39.3, 47.4, 55.3] | zero-scale 0 | shards 74 MB | raw deleted True | free 16.1 GB
+[ETA] process_FlatVel_B_n1 DONE in 0.0 min | elapsed 2.9/180 min | cache 52 records | remaining 17 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] show_FlatVel_B_n1   (elapsed 2.9 min)
+[ETA] show_FlatVel_B_n1 DONE in 0.0 min | elapsed 2.9/180 min | cache 53 records | remaining 16 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[DATA] data_acceptance   (elapsed 2.9 min)
+  DATA ACCEPTANCE CHECK: FAIL
+[ETA] data_acceptance DONE in 0.0 min | elapsed 2.9/180 min | cache 54 records | remaining 15 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+[TEST] unit_tests   (elapsed 2.9 min)
+  unit test identical_ncc==1                  : PASS
+  unit test identical_rel_l2==0               : PASS
+  unit test identical_lsd_db==0               : PASS
+  unit test negated_ncc==-1                   : PASS
+  unit test half_amplitude_lsd≈6.02dB         : PASS
+  unit test hilbert_envelope==scipy(<1e-6)    : PASS
+  unit test normalisation_roundtrip(<1e-3)    : PASS
+  unit test first_break_within_4_of_37/87     : PASS
+  unit test unroll_time_mapping               : PASS
+  unit test chunk_mapping                     : PASS
+  unit test ssm_causal                        : PASS
+  unit test ssm==float64_reference(<1e-3)     : PASS
+  unit test all_model_shapes_finite           : PASS
+  unit test fit_recovers_exponent_0.7(<1e-6)  : PASS
+  unit test paired_same→diff0,p1              : PASS
+  unit test paired_shift→p<1e-10              : PASS
+[ETA] unit_tests DONE in 0.1 min | elapsed 3.0/180 min | cache 55 records | remaining 14 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 1688.0 MB
+
+PARALLEL PHASE: 10 job(s) on 2 device(s) ['cuda:0', 'cuda:1'] (longest family first: ['M4', 'M0', 'M3'])
+/usr/local/lib/python3.13/dist-packages/scipy/stats/_axis_nan_policy.py:423: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  return hypotest_fun_in(*args, **kwds)
+
+[1/10] RUN run_M4_L_N6000_s0   on cuda:1   (elapsed 3.0 min)
+
+[2/10] RUN run_M0_L_N6000_s0   on cuda:0   (elapsed 3.0 min)
+  FlatVel_A train: files [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]: (6000, 5, 500, 70) float16 seismic | (6000, 1, 70, 70) velocity | (6000, 5) scale (2.10 GB) → cuda:1
+  FlatVel_A train: files [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]: (6000, 5, 500, 70) float16 seismic | (6000, 1, 70, 70) velocity | (6000, 5) scale (2.10 GB) → cuda:0
+  FlatVel_A val: files [13]: (500, 5, 500, 70) float16 seismic | (500, 1, 70, 70) velocity | (500, 5) scale (0.17 GB) → cuda:1
+  FlatVel_A val: files [13]: (500, 5, 500, 70) float16 seismic | (500, 1, 70, 70) velocity | (500, 5) scale (0.17 GB) → cuda:0
+  FlatVel_A test: files [14]: (500, 5, 500, 70) float16 seismic | (500, 1, 70, 70) velocity | (500, 5) scale (0.17 GB) → cuda:1
+[M4_L_N6000_s0 @ cuda:1] Mamba-style selective SSM (S6, diagonal A, exact scan, bidirectional) over 20 time chunks, depth-aligned context | 1,928,558 params | N_train 6000 (of 6000 available) | 16000 steps | batch 16 models (80 gathers) | lr 0.001 warm-up 200 → cosine | val subset 128 every 500 steps | fp16 False (fp32 family: True)
+  FlatVel_A test: files [14]: (500, 5, 500, 70) float16 seismic | (500, 1, 70, 70) velocity | (500, 5) scale (0.17 GB) → cuda:0
+[M0_L_N6000_s0 @ cuda:0] CNN / U-Net (Cell 01 reference): 4 planes → U-Net with skips → 1×1 head → depth→time reshape | 1,950,216 params | N_train 6000 (of 6000 available) | 16000 steps | batch 16 models (80 gathers) | lr 0.001 warm-up 200 → cosine | val subset 128 every 500 steps | fp16 True (fp32 family: False)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[M0_L_N6000_s0 @ cuda:0] step   500/16000 ep    2 | l1 0.01483 env 0.02132 gn 0.431 | lr 9.99e-04 | val rel-L2 1.0053 NCC -0.0393 FA 149.1 ms | *best* (best 1.0053 @ 500) | no_imp 0/4000 | train 59s val 4s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  1000/16000 ep    3 | l1 0.00823 env 0.01108 gn 0.266 | lr 9.94e-04 | val rel-L2 0.5096 NCC 0.8565 FA 93.4 ms | *best* (best 0.5096 @ 1000) | no_imp 0/4000 | train 110s val 8s | done=False
+[M4_L_N6000_s0 @ cuda:1] step   500/16000 ep    2 | l1 0.04232 env 0.06171 gn 0.390 | lr 9.99e-04 | val rel-L2 1.0800 NCC 0.0082 FA 149.2 ms | *best* (best 1.0800 @ 500) | no_imp 0/4000 | train 166s val 4s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  1500/16000 ep    4 | l1 0.00391 env 0.00397 gn 0.260 | lr 9.84e-04 | val rel-L2 0.2365 NCC 0.9701 FA 10.7 ms | *best* (best 0.2365 @ 1500) | no_imp 0/4000 | train 163s val 12s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  2000/16000 ep    6 | l1 0.00262 env 0.00262 gn 0.261 | lr 9.69e-04 | val rel-L2 0.1828 NCC 0.9804 FA 8.1 ms | *best* (best 0.1828 @ 2000) | no_imp 0/4000 | train 216s val 16s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  2500/16000 ep    7 | l1 0.00227 env 0.00229 gn 0.239 | lr 9.49e-04 | val rel-L2 0.1284 NCC 0.9908 FA 3.5 ms | *best* (best 0.1284 @ 2500) | no_imp 0/4000 | train 269s val 20s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  1000/16000 ep    3 | l1 0.02421 env 0.03328 gn 5.171 | lr 9.94e-04 | val rel-L2 1.0677 NCC -0.0027 FA 149.2 ms | *best* (best 1.0677 @ 1000) | no_imp 0/4000 | train 326s val 8s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  3000/16000 ep    8 | l1 0.00189 env 0.00189 gn 0.227 | lr 9.25e-04 | val rel-L2 0.1326 NCC 0.9894 FA 3.9 ms |       (best 0.1284 @ 2500) | no_imp 500/4000 | train 324s val 23s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  3500/16000 ep   10 | l1 0.00161 env 0.00152 gn 0.241 | lr 8.97e-04 | val rel-L2 0.1005 NCC 0.9945 FA 2.2 ms | *best* (best 0.1005 @ 3500) | no_imp 0/4000 | train 379s val 27s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  4000/16000 ep   11 | l1 0.00136 env 0.00123 gn 0.234 | lr 8.65e-04 | val rel-L2 0.1395 NCC 0.9882 FA 2.3 ms |       (best 0.1005 @ 3500) | no_imp 500/4000 | train 433s val 31s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  1500/16000 ep    4 | l1 0.01320 env 0.01772 gn 0.356 | lr 9.84e-04 | val rel-L2 1.0174 NCC 0.0059 FA 149.2 ms | *best* (best 1.0174 @ 1500) | no_imp 0/4000 | train 489s val 12s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  4500/16000 ep   12 | l1 0.00127 env 0.00112 gn 0.239 | lr 8.30e-04 | val rel-L2 0.0920 NCC 0.9951 FA 1.6 ms | *best* (best 0.0920 @ 4500) | no_imp 0/4000 | train 488s val 35s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  5000/16000 ep   14 | l1 0.00109 env 0.00097 gn 0.229 | lr 7.91e-04 | val rel-L2 0.0902 NCC 0.9955 FA 1.6 ms | *best* (best 0.0902 @ 5000) | no_imp 0/4000 | train 542s val 40s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  5500/16000 ep   15 | l1 0.00103 env 0.00090 gn 0.232 | lr 7.50e-04 | val rel-L2 0.0605 NCC 0.9978 FA 1.1 ms | *best* (best 0.0605 @ 5500) | no_imp 0/4000 | train 597s val 44s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  2000/16000 ep    6 | l1 0.01239 env 0.01677 gn 0.307 | lr 9.69e-04 | val rel-L2 1.0116 NCC 0.0091 FA 149.2 ms | *best* (best 1.0116 @ 2000) | no_imp 0/4000 | train 648s val 16s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  6000/16000 ep   16 | l1 0.00096 env 0.00083 gn 0.232 | lr 7.06e-04 | val rel-L2 0.0651 NCC 0.9977 FA 1.3 ms |       (best 0.0605 @ 5500) | no_imp 500/4000 | train 651s val 48s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  6500/16000 ep   18 | l1 0.00086 env 0.00073 gn 0.224 | lr 6.60e-04 | val rel-L2 0.0692 NCC 0.9973 FA 1.2 ms |       (best 0.0605 @ 5500) | no_imp 1000/4000 | train 706s val 51s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  7000/16000 ep   19 | l1 0.00080 env 0.00068 gn 0.218 | lr 6.12e-04 | val rel-L2 0.0489 NCC 0.9986 FA 1.0 ms | *best* (best 0.0489 @ 7000) | no_imp 0/4000 | train 760s val 55s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  2500/16000 ep    7 | l1 0.01166 env 0.01594 gn 0.270 | lr 9.49e-04 | val rel-L2 1.0077 NCC 0.0186 FA 149.2 ms | *best* (best 1.0077 @ 2500) | no_imp 0/4000 | train 808s val 19s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  7500/16000 ep   20 | l1 0.00073 env 0.00061 gn 0.223 | lr 5.64e-04 | val rel-L2 0.0412 NCC 0.9990 FA 0.8 ms | *best* (best 0.0412 @ 7500) | no_imp 0/4000 | train 815s val 59s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  8000/16000 ep   22 | l1 0.00065 env 0.00056 gn 0.207 | lr 5.15e-04 | val rel-L2 0.0400 NCC 0.9991 FA 0.8 ms | *best* (best 0.0400 @ 8000) | no_imp 0/4000 | train 869s val 63s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  3000/16000 ep    8 | l1 0.01236 env 0.01703 gn 16417.325 | lr 9.25e-04 | val rel-L2 1.0062 NCC 0.0038 FA 149.2 ms | *best* (best 1.0062 @ 3000) | no_imp 0/4000 | train 967s val 24s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  8500/16000 ep   23 | l1 0.00061 env 0.00051 gn nan | lr 4.66e-04 | val rel-L2 0.0374 NCC 0.9992 FA 0.7 ms | *best* (best 0.0374 @ 8500) | no_imp 0/4000 | train 923s val 67s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  9000/16000 ep   24 | l1 0.00057 env 0.00049 gn 0.199 | lr 4.17e-04 | val rel-L2 0.0399 NCC 0.9990 FA 0.7 ms |       (best 0.0374 @ 8500) | no_imp 500/4000 | train 978s val 71s | done=False
+[M0_L_N6000_s0 @ cuda:0] step  9500/16000 ep   26 | l1 0.00053 env 0.00045 gn 0.202 | lr 3.69e-04 | val rel-L2 0.0310 NCC 0.9994 FA 0.7 ms | *best* (best 0.0310 @ 9500) | no_imp 0/4000 | train 1032s val 75s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  3500/16000 ep   10 | l1 0.01055 env 0.01477 gn 0.219 | lr 8.97e-04 | val rel-L2 1.0033 NCC 0.0128 FA 149.2 ms | *best* (best 1.0033 @ 3500) | no_imp 0/4000 | train 1127s val 28s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 10000/16000 ep   27 | l1 0.00048 env 0.00041 gn 0.195 | lr 3.23e-04 | val rel-L2 0.0297 NCC 0.9994 FA 0.6 ms | *best* (best 0.0297 @ 10000) | no_imp 0/4000 | train 1087s val 78s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 10500/16000 ep   28 | l1 0.00041 env 0.00037 gn nan | lr 2.78e-04 | val rel-L2 0.0264 NCC 0.9996 FA 0.5 ms | *best* (best 0.0264 @ 10500) | no_imp 0/4000 | train 1141s val 82s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 11000/16000 ep   30 | l1 0.00039 env 0.00035 gn 0.179 | lr 2.35e-04 | val rel-L2 0.0270 NCC 0.9996 FA 0.5 ms |       (best 0.0264 @ 10500) | no_imp 500/4000 | train 1196s val 86s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  4000/16000 ep   11 | l1 0.01017 env 0.01442 gn 0.206 | lr 8.65e-04 | val rel-L2 1.0028 NCC 0.0087 FA 149.2 ms | *best* (best 1.0028 @ 4000) | no_imp 0/4000 | train 1290s val 32s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 11500/16000 ep   31 | l1 0.00034 env 0.00031 gn 0.162 | lr 1.95e-04 | val rel-L2 0.0220 NCC 0.9997 FA 0.5 ms | *best* (best 0.0220 @ 11500) | no_imp 0/4000 | train 1251s val 90s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 12000/16000 ep   32 | l1 0.00033 env 0.00029 gn 0.148 | lr 1.59e-04 | val rel-L2 0.0229 NCC 0.9997 FA 0.5 ms |       (best 0.0220 @ 11500) | no_imp 500/4000 | train 1305s val 94s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 12500/16000 ep   34 | l1 0.00029 env 0.00027 gn nan | lr 1.25e-04 | val rel-L2 0.0216 NCC 0.9997 FA 0.4 ms | *best* (best 0.0216 @ 12500) | no_imp 0/4000 | train 1359s val 98s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  4500/16000 ep   12 | l1 0.00999 env 0.01424 gn 0.194 | lr 8.30e-04 | val rel-L2 1.0017 NCC 0.0157 FA 149.2 ms | *best* (best 1.0017 @ 4500) | no_imp 0/4000 | train 1448s val 36s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 13000/16000 ep   35 | l1 0.00026 env 0.00025 gn 0.128 | lr 9.57e-05 | val rel-L2 0.0181 NCC 0.9998 FA 0.4 ms | *best* (best 0.0181 @ 13000) | no_imp 0/4000 | train 1414s val 102s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 13500/16000 ep   36 | l1 0.00025 env 0.00024 gn 0.099 | lr 7.00e-05 | val rel-L2 0.0172 NCC 0.9998 FA 0.4 ms | *best* (best 0.0172 @ 13500) | no_imp 0/4000 | train 1468s val 106s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 14000/16000 ep   38 | l1 0.00023 env 0.00023 gn 0.092 | lr 4.87e-05 | val rel-L2 0.0164 NCC 0.9998 FA 0.4 ms | *best* (best 0.0164 @ 14000) | no_imp 0/4000 | train 1523s val 110s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  5000/16000 ep   14 | l1 0.00989 env 0.01415 gn 0.188 | lr 7.91e-04 | val rel-L2 1.0019 NCC 0.0165 FA 149.2 ms |       (best 1.0017 @ 4500) | no_imp 500/4000 | train 1608s val 40s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 14500/16000 ep   39 | l1 0.00022 env 0.00022 gn nan | lr 3.20e-05 | val rel-L2 0.0163 NCC 0.9998 FA 0.4 ms | *best* (best 0.0163 @ 14500) | no_imp 0/4000 | train 1577s val 114s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 15000/16000 ep   40 | l1 0.00022 env 0.00022 gn 0.062 | lr 1.98e-05 | val rel-L2 0.0159 NCC 0.9998 FA 0.4 ms | *best* (best 0.0159 @ 15000) | no_imp 0/4000 | train 1632s val 118s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 15500/16000 ep   42 | l1 0.00022 env 0.00021 gn 0.053 | lr 1.25e-05 | val rel-L2 0.0158 NCC 0.9998 FA 0.4 ms | *best* (best 0.0158 @ 15500) | no_imp 0/4000 | train 1686s val 121s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  5500/16000 ep   15 | l1 0.00974 env 0.01402 gn 0.181 | lr 7.50e-04 | val rel-L2 1.0010 NCC 0.0163 FA 149.2 ms | *best* (best 1.0010 @ 5500) | no_imp 0/4000 | train 1769s val 44s | done=False
+[M0_L_N6000_s0 @ cuda:0] step 16000/16000 ep   43 | l1 0.00021 env 0.00021 gn 0.057 | lr 1.00e-05 | val rel-L2 0.0157 NCC 0.9998 FA 0.4 ms |       (best 0.0158 @ 15500) | no_imp 500/4000 | train 1741s val 125s | done=False
+[M0_L_N6000_s0 @ cuda:0] FINISHED: 16000 steps (43 epochs) in 29.0 min train + 2.1 min val | 9.2 steps/s | early stopped: False | best val rel-L2 0.0158 @ step 15500
+[M0_L_N6000_s0 @ cuda:0] VAL  (500 models): rel-L2 0.0157 NCC 0.9998 SSIM - FA 0.38 ms LSD 22.38 dB
+[M0_L_N6000_s0 @ cuda:0] TEST (500 models): rel-L2 0.0150 ± 0.0098 CI [0.0143, 0.0158] | NCC 0.9998 | SSIM 0.9996 (1000 gathers) | FA 0.35 ms | amp err 0.004 | LSD 22.20 dB | MAE unnorm 0.008858 | rel-L2 <0.10: 500/500 models | eval 18s
+[M0_L_N6000_s0 @ cuda:0] TEST_MODEL_JSON_BEGIN (one line per test model: mean over its 5 shots)
+[M0_L_N6000_s0 @ cuda:0] TEST_MODEL_JSON_END
+[ETA] run_M0_L_N6000_s0 DONE in 31.8 min | elapsed 34.8/180 min | cache 56 records | remaining 13 jobs ≈ 286 min on one device (÷2 for parallel) | peak RSS 7783.0 MB
+
+[3/10] TIER2 tier2_M0_L_N6000_s0   on cuda:0   (elapsed 34.8 min)
+  CurveVel_A CurveVel_A_tier2: files [1]: (200, 5, 500, 70) float16 seismic | (200, 1, 70, 70) velocity | (200, 5) scale (0.07 GB) → cuda:0
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  [M0_L_N6000_s0] TIER2 CurveVel_A  : rel-L2 0.1713 (Tier-1 0.0150, ratio 11.39) | NCC 0.9769 | SSIM 0.9663 | FA 2.0 ms | LSD 21.47 dB | models 200
+  [M0_L_N6000_s0] TIER2 FlatFault_A : NOT EVALUATED — processed data missing (data stage incomplete)
+  [M0_L_N6000_s0] TIER2 CurveFault_A: NOT EVALUATED — processed data missing (data stage incomplete)
+  FlatVel_B FlatVel_B_tier2: files [1]: (200, 5, 500, 70) float16 seismic | (200, 1, 70, 70) velocity | (200, 5) scale (0.07 GB) → cuda:0
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  [M0_L_N6000_s0] TIER2 FlatVel_B   : rel-L2 0.2891 (Tier-1 0.0150, ratio 19.23) | NCC 0.9434 | SSIM 0.9334 | FA 19.9 ms | LSD 23.21 dB | models 200
+  [M0_L_N6000_s0] TIER2_JSON {"run_id": "M0_L_N6000_s0", "max_ratio": 19.231529212682194, "min_fault_ncc": null, "generalises": null, "missing_families": ["FlatFault_A", "CurveFault_A"]}
+[ETA] tier2_M0_L_N6000_s0 DONE in 0.3 min | elapsed 35.1/180 min | cache 57 records | remaining 12 jobs ≈ 66 min on one device (÷2 for parallel) | peak RSS 7783.0 MB
+
+[4/10] TIMING timing_M0   on cuda:0   (elapsed 35.1 min)
+  TIMING M0 L on cuda:0, batch    1 gathers: mean 5.066 ms | median 4.791 | p90 5.813 | 197 gathers/s | 25.33 ms per 5-shot model
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  TIMING M0 L on cuda:0, batch    5 gathers: mean 7.932 ms | median 6.891 | p90 12.712 | 630 gathers/s | 7.93 ms per 5-shot model
+  TIMING M0 L on cuda:0, batch  320 gathers: mean 224.131 ms | median 223.719 | p90 225.850 | 1,428 gathers/s | 3.50 ms per 5-shot model
+[ETA] timing_M0 DONE in 0.1 min | elapsed 35.2/180 min | cache 58 records | remaining 11 jobs ≈ 65 min on one device (÷2 for parallel) | peak RSS 7783.0 MB
+
+[5/10] RUN run_M3_L_N6000_s0   on cuda:0   (elapsed 35.2 min)
+[M3_L_N6000_s0 @ cuda:0] Transformer: CNN encoder → 100 tokens (10×10, learned positions); 20 chunk queries; self+cross attention | 1,877,350 params | N_train 6000 (of 6000 available) | 16000 steps | batch 16 models (80 gathers) | lr 0.001 warm-up 200 → cosine | val subset 128 every 500 steps | fp16 True (fp32 family: False)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:900.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[M3_L_N6000_s0 @ cuda:0] step   500/16000 ep    2 | l1 0.03895 env 0.05433 gn 1.187 | lr 9.99e-04 | val rel-L2 1.0263 NCC 0.0109 FA 149.2 ms | *best* (best 1.0263 @ 500) | no_imp 0/4000 | train 46s val 4s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  6000/16000 ep   16 | l1 0.00953 env 0.01382 gn 0.172 | lr 7.06e-04 | val rel-L2 1.0011 NCC 0.0148 FA 149.2 ms |       (best 1.0010 @ 5500) | no_imp 500/4000 | train 1935s val 48s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  1000/16000 ep    3 | l1 0.01124 env 0.01554 gn 0.309 | lr 9.94e-04 | val rel-L2 1.0014 NCC 0.0340 FA 149.2 ms | *best* (best 1.0014 @ 1000) | no_imp 0/4000 | train 91s val 7s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  1500/16000 ep    4 | l1 0.00970 env 0.01395 gn 0.169 | lr 9.84e-04 | val rel-L2 1.0007 NCC 0.0307 FA 149.2 ms | *best* (best 1.0007 @ 1500) | no_imp 0/4000 | train 136s val 10s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  2000/16000 ep    6 | l1 0.00925 env 0.01355 gn 0.111 | lr 9.69e-04 | val rel-L2 0.9995 NCC 0.0375 FA 149.1 ms | *best* (best 0.9995 @ 2000) | no_imp 0/4000 | train 181s val 14s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  6500/16000 ep   18 | l1 0.00945 env 0.01376 gn 0.167 | lr 6.60e-04 | val rel-L2 1.0006 NCC 0.0178 FA 149.2 ms | *best* (best 1.0006 @ 6500) | no_imp 0/4000 | train 2099s val 52s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  2500/16000 ep    7 | l1 0.00902 env 0.01327 gn 0.083 | lr 9.49e-04 | val rel-L2 1.0007 NCC 0.0368 FA 149.0 ms |       (best 0.9995 @ 2000) | no_imp 500/4000 | train 226s val 17s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  3000/16000 ep    8 | l1 0.00841 env 0.01172 gn 0.072 | lr 9.25e-04 | val rel-L2 0.9191 NCC 0.3880 FA 137.1 ms | *best* (best 0.9191 @ 3000) | no_imp 0/4000 | train 271s val 21s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  3500/16000 ep   10 | l1 0.00659 env 0.00831 gn 0.074 | lr 8.97e-04 | val rel-L2 0.4878 NCC 0.8630 FA 126.2 ms | *best* (best 0.4878 @ 3500) | no_imp 0/4000 | train 316s val 24s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  4000/16000 ep   11 | l1 0.00481 env 0.00602 gn 0.069 | lr 8.65e-04 | val rel-L2 0.3973 NCC 0.9112 FA 115.4 ms | *best* (best 0.3973 @ 4000) | no_imp 0/4000 | train 361s val 28s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  7000/16000 ep   19 | l1 0.00932 env 0.01364 gn 0.161 | lr 6.12e-04 | val rel-L2 1.0004 NCC 0.0229 FA 149.2 ms | *best* (best 1.0004 @ 7000) | no_imp 0/4000 | train 2259s val 56s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  4500/16000 ep   12 | l1 0.00394 env 0.00479 gn 0.067 | lr 8.30e-04 | val rel-L2 0.3277 NCC 0.9406 FA 98.4 ms | *best* (best 0.3277 @ 4500) | no_imp 0/4000 | train 406s val 32s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  5000/16000 ep   14 | l1 0.00333 env 0.00378 gn 0.069 | lr 7.91e-04 | val rel-L2 0.2786 NCC 0.9543 FA 82.7 ms | *best* (best 0.2786 @ 5000) | no_imp 0/4000 | train 451s val 36s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  5500/16000 ep   15 | l1 0.00289 env 0.00309 gn 0.071 | lr 7.50e-04 | val rel-L2 0.1808 NCC 0.9805 FA 57.0 ms | *best* (best 0.1808 @ 5500) | no_imp 0/4000 | train 496s val 39s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  7500/16000 ep   20 | l1 0.00927 env 0.01359 gn 0.158 | lr 5.64e-04 | val rel-L2 1.0000 NCC 0.0314 FA 149.2 ms | *best* (best 1.0000 @ 7500) | no_imp 0/4000 | train 2421s val 60s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  6000/16000 ep   16 | l1 0.00259 env 0.00275 gn 0.066 | lr 7.06e-04 | val rel-L2 0.1763 NCC 0.9818 FA 42.1 ms | *best* (best 0.1763 @ 6000) | no_imp 0/4000 | train 542s val 43s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  6500/16000 ep   18 | l1 0.00241 env 0.00258 gn 0.062 | lr 6.60e-04 | val rel-L2 0.1608 NCC 0.9850 FA 52.2 ms | *best* (best 0.1608 @ 6500) | no_imp 0/4000 | train 587s val 46s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  7000/16000 ep   19 | l1 0.00233 env 0.00248 gn 0.063 | lr 6.12e-04 | val rel-L2 0.1538 NCC 0.9858 FA 28.8 ms | *best* (best 0.1538 @ 7000) | no_imp 0/4000 | train 632s val 50s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  8000/16000 ep   22 | l1 0.00917 env 0.01347 gn 0.155 | lr 5.15e-04 | val rel-L2 0.9995 NCC 0.0417 FA 149.2 ms | *best* (best 0.9995 @ 8000) | no_imp 0/4000 | train 2585s val 65s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  7500/16000 ep   20 | l1 0.00223 env 0.00238 gn 0.065 | lr 5.64e-04 | val rel-L2 0.1482 NCC 0.9872 FA 23.7 ms | *best* (best 0.1482 @ 7500) | no_imp 0/4000 | train 677s val 53s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  8000/16000 ep   22 | l1 0.00210 env 0.00227 gn 0.060 | lr 5.15e-04 | val rel-L2 0.1352 NCC 0.9892 FA 11.4 ms | *best* (best 0.1352 @ 8000) | no_imp 0/4000 | train 723s val 57s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  8500/16000 ep   23 | l1 0.00199 env 0.00217 gn 0.058 | lr 4.66e-04 | val rel-L2 0.1446 NCC 0.9880 FA 17.8 ms |       (best 0.1352 @ 8000) | no_imp 500/4000 | train 768s val 60s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  9000/16000 ep   24 | l1 0.00195 env 0.00213 gn 0.061 | lr 4.17e-04 | val rel-L2 0.1243 NCC 0.9908 FA 9.9 ms | *best* (best 0.1243 @ 9000) | no_imp 0/4000 | train 813s val 64s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  8500/16000 ep   23 | l1 0.00907 env 0.01332 gn 0.155 | lr 4.66e-04 | val rel-L2 0.9991 NCC 0.0493 FA 149.2 ms | *best* (best 0.9991 @ 8500) | no_imp 0/4000 | train 2747s val 68s | done=False
+[M3_L_N6000_s0 @ cuda:0] step  9500/16000 ep   26 | l1 0.00182 env 0.00202 gn 0.055 | lr 3.69e-04 | val rel-L2 0.1233 NCC 0.9911 FA 11.4 ms | *best* (best 0.1233 @ 9500) | no_imp 0/4000 | train 859s val 68s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 10000/16000 ep   27 | l1 0.00177 env 0.00197 gn 0.058 | lr 3.22e-04 | val rel-L2 0.1311 NCC 0.9902 FA 8.6 ms |       (best 0.1233 @ 9500) | no_imp 500/4000 | train 904s val 71s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 10500/16000 ep   28 | l1 0.00170 env 0.00190 gn nan | lr 2.78e-04 | val rel-L2 0.1131 NCC 0.9924 FA 6.9 ms | *best* (best 0.1131 @ 10500) | no_imp 0/4000 | train 949s val 75s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  9000/16000 ep   24 | l1 0.00897 env 0.01315 gn 0.149 | lr 4.17e-04 | val rel-L2 0.9961 NCC 0.0961 FA 149.1 ms | *best* (best 0.9961 @ 9000) | no_imp 0/4000 | train 2910s val 72s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 11000/16000 ep   30 | l1 0.00164 env 0.00184 gn 0.060 | lr 2.35e-04 | val rel-L2 0.1139 NCC 0.9925 FA 5.9 ms |       (best 0.1131 @ 10500) | no_imp 500/4000 | train 995s val 78s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 11500/16000 ep   31 | l1 0.00155 env 0.00177 gn 0.052 | lr 1.95e-04 | val rel-L2 0.1080 NCC 0.9931 FA 4.7 ms | *best* (best 0.1080 @ 11500) | no_imp 0/4000 | train 1040s val 82s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 12000/16000 ep   32 | l1 0.00148 env 0.00171 gn 0.047 | lr 1.59e-04 | val rel-L2 0.1030 NCC 0.9937 FA 3.6 ms | *best* (best 0.1030 @ 12000) | no_imp 0/4000 | train 1085s val 85s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 12500/16000 ep   34 | l1 0.00144 env 0.00167 gn nan | lr 1.25e-04 | val rel-L2 0.1026 NCC 0.9938 FA 3.5 ms | *best* (best 0.1026 @ 12500) | no_imp 0/4000 | train 1130s val 89s | done=False
+[M4_L_N6000_s0 @ cuda:1] step  9500/16000 ep   26 | l1 0.00879 env 0.01281 gn 0.140 | lr 3.69e-04 | val rel-L2 0.9804 NCC 0.1684 FA 145.9 ms | *best* (best 0.9804 @ 9500) | no_imp 0/4000 | train 3073s val 76s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 13000/16000 ep   35 | l1 0.00139 env 0.00163 gn 0.040 | lr 9.56e-05 | val rel-L2 0.0998 NCC 0.9941 FA 3.2 ms | *best* (best 0.0998 @ 13000) | no_imp 0/4000 | train 1175s val 93s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 13500/16000 ep   36 | l1 0.00135 env 0.00159 gn 0.041 | lr 7.00e-05 | val rel-L2 0.0983 NCC 0.9942 FA 2.8 ms | *best* (best 0.0983 @ 13500) | no_imp 0/4000 | train 1220s val 96s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 14000/16000 ep   38 | l1 0.00132 env 0.00156 gn 0.033 | lr 4.87e-05 | val rel-L2 0.0972 NCC 0.9943 FA 2.7 ms | *best* (best 0.0972 @ 14000) | no_imp 0/4000 | train 1266s val 99s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 10000/16000 ep   27 | l1 0.00855 env 0.01231 gn 0.131 | lr 3.22e-04 | val rel-L2 0.9411 NCC 0.2237 FA 145.7 ms | *best* (best 0.9411 @ 10000) | no_imp 0/4000 | train 3235s val 80s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 14500/16000 ep   39 | l1 0.00130 env 0.00154 gn 0.028 | lr 3.19e-05 | val rel-L2 0.0963 NCC 0.9944 FA 2.7 ms | *best* (best 0.0963 @ 14500) | no_imp 0/4000 | train 1311s val 103s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 15000/16000 ep   40 | l1 0.00128 env 0.00152 gn 0.025 | lr 1.98e-05 | val rel-L2 0.0960 NCC 0.9945 FA 2.6 ms | *best* (best 0.0960 @ 15000) | no_imp 0/4000 | train 1356s val 107s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 15500/16000 ep   42 | l1 0.00127 env 0.00152 gn 0.019 | lr 1.25e-05 | val rel-L2 0.0958 NCC 0.9945 FA 2.6 ms | *best* (best 0.0958 @ 15500) | no_imp 0/4000 | train 1401s val 111s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 10500/16000 ep   28 | l1 0.00842 env 0.01220 gn 0.128 | lr 2.78e-04 | val rel-L2 0.9999 NCC 0.0139 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 500/4000 | train 3396s val 84s | done=False
+[M3_L_N6000_s0 @ cuda:0] step 16000/16000 ep   43 | l1 0.00126 env 0.00151 gn 0.017 | lr 1.00e-05 | val rel-L2 0.0954 NCC 0.9945 FA 2.6 ms | *best* (best 0.0954 @ 16000) | no_imp 0/4000 | train 1446s val 114s | done=False
+[M3_L_N6000_s0 @ cuda:0] FINISHED: 16000 steps (43 epochs) in 24.1 min train + 1.9 min val | 11.1 steps/s | early stopped: False | best val rel-L2 0.0954 @ step 16000
+[M3_L_N6000_s0 @ cuda:0] VAL  (500 models): rel-L2 0.0968 NCC 0.9942 SSIM - FA 2.32 ms LSD 28.28 dB
+[M3_L_N6000_s0 @ cuda:0] TEST (500 models): rel-L2 0.0959 ± 0.0456 CI [0.0923, 0.0993] | NCC 0.9944 | SSIM 0.9816 (1000 gathers) | FA 2.04 ms | amp err 0.024 | LSD 28.11 dB | MAE unnorm 0.05293 | rel-L2 <0.10: 330/500 models | eval 19s
+[M3_L_N6000_s0 @ cuda:0] TEST_MODEL_JSON_BEGIN (one line per test model: mean over its 5 shots)
+[M3_L_N6000_s0 @ cuda:0] TEST_MODEL_JSON_END
+[ETA] run_M3_L_N6000_s0 DONE in 26.6 min | elapsed 61.8/180 min | cache 59 records | remaining 10 jobs ≈ 57 min on one device (÷2 for parallel) | peak RSS 7970.0 MB
+
+[6/10] TIER2 tier2_M3_L_N6000_s0   on cuda:0   (elapsed 61.8 min)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  [M3_L_N6000_s0] TIER2 CurveVel_A  : rel-L2 0.1611 (Tier-1 0.0959, ratio 1.68) | NCC 0.9782 | SSIM 0.9678 | FA 3.6 ms | LSD 28.07 dB | models 200
+  [M3_L_N6000_s0] TIER2 FlatFault_A : NOT EVALUATED — processed data missing (data stage incomplete)
+  [M3_L_N6000_s0] TIER2 CurveFault_A: NOT EVALUATED — processed data missing (data stage incomplete)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  [M3_L_N6000_s0] TIER2 FlatVel_B   : rel-L2 0.3713 (Tier-1 0.0959, ratio 3.87) | NCC 0.8864 | SSIM 0.9139 | FA 23.2 ms | LSD 30.49 dB | models 200
+  [M3_L_N6000_s0] TIER2_JSON {"run_id": "M3_L_N6000_s0", "max_ratio": 3.8707908272840097, "min_fault_ncc": null, "generalises": null, "missing_families": ["FlatFault_A", "CurveFault_A"]}
+[ETA] tier2_M3_L_N6000_s0 DONE in 0.3 min | elapsed 62.1/180 min | cache 60 records | remaining 9 jobs ≈ 30 min on one device (÷2 for parallel) | peak RSS 7970.0 MB
+
+[7/10] TIMING timing_M3   on cuda:0   (elapsed 62.1 min)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  TIMING M3 L on cuda:0, batch    1 gathers: mean 12.294 ms | median 12.000 | p90 17.107 | 81 gathers/s | 61.47 ms per 5-shot model
+  TIMING M3 L on cuda:0, batch    5 gathers: mean 10.076 ms | median 9.866 | p90 12.596 | 496 gathers/s | 10.08 ms per 5-shot model
+  TIMING M3 L on cuda:0, batch  320 gathers: mean 149.730 ms | median 149.641 | p90 151.740 | 2,137 gathers/s | 2.34 ms per 5-shot model
+[ETA] timing_M3 DONE in 0.1 min | elapsed 62.1/180 min | cache 61 records | remaining 8 jobs ≈ 30 min on one device (÷2 for parallel) | peak RSS 7970.0 MB
+
+[8/10] BASELINE baselines   on cuda:0   (elapsed 62.1 min)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  BASELINE B0 (trivial: mean training gather per source): TEST rel-L2 0.5283 | NCC 0.8426 | SSIM 0.9056 | FA 50.7 ms | LSD 12.86 dB | MAE unnorm 0.2493
+  BASELINE B1 (trivial: gather of the nearest training velocity model): TEST rel-L2 0.3717 | NCC 0.9043 | SSIM 0.9439 | FA 6.8 ms | LSD 7.13 dB | MAE unnorm 0.1731
+[ETA] baselines DONE in 0.6 min | elapsed 62.7/180 min | cache 62 records | remaining 7 jobs ≈ 30 min on one device (÷2 for parallel) | peak RSS 7970.0 MB
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[M4_L_N6000_s0 @ cuda:1] step 11000/16000 ep   30 | l1 0.00885 env 0.01352 gn 0.123 | lr 2.35e-04 | val rel-L2 0.9998 NCC 0.0271 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 1000/4000 | train 3561s val 87s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 11500/16000 ep   31 | l1 0.03020 env 0.04327 gn 824419038624343.750 | lr 1.95e-04 | val rel-L2 1.7056 NCC 0.0212 FA 149.1 ms |       (best 0.9411 @ 10000) | no_imp 1500/4000 | train 3710s val 90s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 12000/16000 ep   32 | l1 0.02705 env 0.03821 gn 18710235475484.672 | lr 1.58e-04 | val rel-L2 2.8954 NCC -0.0234 FA 149.1 ms |       (best 0.9411 @ 10000) | no_imp 2000/4000 | train 3860s val 94s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 12500/16000 ep   34 | l1 0.02269 env 0.03189 gn 70801970942224.391 | lr 1.25e-04 | val rel-L2 1.2197 NCC 0.0233 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 2500/4000 | train 4009s val 97s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 13000/16000 ep   35 | l1 0.02345 env 0.03261 gn 38558986775314.430 | lr 9.55e-05 | val rel-L2 1.2460 NCC 0.0005 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 3000/4000 | train 4158s val 100s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 13500/16000 ep   36 | l1 0.01353 env 0.01893 gn 1306161541677.604 | lr 6.99e-05 | val rel-L2 1.1335 NCC -0.0012 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 3500/4000 | train 4307s val 103s | done=False
+[M4_L_N6000_s0 @ cuda:1] step 14000/16000 ep   38 | l1 0.01337 env 0.01839 gn 310654083127.296 | lr 4.86e-05 | val rel-L2 1.2004 NCC 0.0170 FA 149.2 ms |       (best 0.9411 @ 10000) | no_imp 4000/4000 | train 4456s val 106s | done=True
+[M4_L_N6000_s0 @ cuda:1] FINISHED: 14000 steps (38 epochs) in 74.3 min train + 1.8 min val | 3.1 steps/s | early stopped: True | best val rel-L2 0.9411 @ step 10000
+[M4_L_N6000_s0 @ cuda:1] VAL  (500 models): rel-L2 0.9397 NCC 0.2275 SSIM - FA 146.73 ms LSD 38.80 dB
+[M4_L_N6000_s0 @ cuda:1] TEST (500 models): rel-L2 0.9382 ± 0.1142 CI [0.9366, 0.9397] | NCC 0.2319 | SSIM 0.8902 (1000 gathers) | FA 145.58 ms | amp err 0.830 | LSD 38.89 dB | MAE unnorm 0.3512 | rel-L2 <0.10: 0/500 models | eval 15s
+[M4_L_N6000_s0 @ cuda:1] TEST_MODEL_JSON_BEGIN (one line per test model: mean over its 5 shots)
+[M4_L_N6000_s0 @ cuda:1] TEST_MODEL_JSON_END
+[ETA] run_M4_L_N6000_s0 DONE in 76.6 min | elapsed 79.6/180 min | cache 63 records | remaining 6 jobs ≈ 1 min on one device (÷2 for parallel) | peak RSS 8303.0 MB
+
+[9/10] TIER2 tier2_M4_L_N6000_s0   on cuda:1   (elapsed 79.6 min)
+  CurveVel_A CurveVel_A_tier2: files [1]: (200, 5, 500, 70) float16 seismic | (200, 1, 70, 70) velocity | (200, 5) scale (0.07 GB) → cuda:1
+
+[10/10] TIMING timing_M4   on cuda:0   (elapsed 79.6 min)
+  TIMING M4 L on cuda:0, batch    1 gathers: mean 58.364 ms | median 58.282 | p90 72.663 | 17 gathers/s | 291.82 ms per 5-shot model
+  TIMING M4 L on cuda:0, batch    5 gathers: mean 61.955 ms | median 61.082 | p90 76.189 | 81 gathers/s | 61.95 ms per 5-shot model
+  [M4_L_N6000_s0] TIER2 CurveVel_A  : rel-L2 0.9395 (Tier-1 0.9382, ratio 1.00) | NCC 0.2280 | SSIM 0.8888 | FA 144.8 ms | LSD 38.34 dB | models 200
+  [M4_L_N6000_s0] TIER2 FlatFault_A : NOT EVALUATED — processed data missing (data stage incomplete)
+  [M4_L_N6000_s0] TIER2 CurveFault_A: NOT EVALUATED — processed data missing (data stage incomplete)
+  FlatVel_B FlatVel_B_tier2: files [1]: (200, 5, 500, 70) float16 seismic | (200, 1, 70, 70) velocity | (200, 5) scale (0.07 GB) → cuda:1
+  TIMING M4 L on cuda:0, batch  320 gathers: mean 259.774 ms | median 252.769 | p90 255.040 | 1,232 gathers/s | 4.06 ms per 5-shot model
+[ETA] timing_M4 DONE in 0.2 min | elapsed 79.8/180 min | cache 64 records | remaining 5 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 8303.0 MB
+  [M4_L_N6000_s0] TIER2 FlatVel_B   : rel-L2 0.9837 (Tier-1 0.9382, ratio 1.05) | NCC 0.0993 | SSIM 0.8589 | FA 100.5 ms | LSD 34.01 dB | models 200
+  [M4_L_N6000_s0] TIER2_JSON {"run_id": "M4_L_N6000_s0", "max_ratio": 1.0485060534015176, "min_fault_ncc": null, "generalises": null, "missing_families": ["FlatFault_A", "CurveFault_A"]}
+[ETA] tier2_M4_L_N6000_s0 DONE in 0.3 min | elapsed 79.9/180 min | cache 65 records | remaining 4 jobs ≈ 0 min on one device (÷2 for parallel) | peak RSS 8303.0 MB
+  DATA ACCEPTANCE CHECK: FAIL / not yet run | unit tests: DONE
+  job status: DONE 
+
+==============================================================================================================
+SECTION 4 · RUNS — one line per planned run (status, size, data, best validation step, test metrics, time)
+==============================================================================================================
+            run_id           status           params            steps        best_step  best_val_subset            early       val_rel_l2      test_rel_l2               sd              ncc             ssim            fa_ms           lsd_db        train_min          steps/s           device
+     M4_L_N6000_s0             DONE          1928558            14000            10000           0.9411             True           0.9397           0.9382           0.1142           0.2319           0.8902          145.576           38.893             76.0             3.14               c1
+     M0_L_N6000_s0             DONE          1950216            16000            15500           0.0158            False           0.0157           0.0150           0.0098           0.9998           0.9996            0.347           22.200             31.1             9.19               c0
+     M3_L_N6000_s0             DONE          1877350            16000            16000           0.0954            False           0.0968           0.0959           0.0456           0.9944           0.9816            2.040           28.114             26.0            11.06               c0
+  runs finished: 3/3 | errors: 0 | not yet run: 0
+
+==============================================================================================================
+SECTION 5 · ZOO COMPARISON — size L, N = 6000, seeds [0]: mean ± SD over seeds; paired tests vs the family with the best validation error (per test model, mean over seeds)
+==============================================================================================================
+  M0 learning curve: val rel-L2 @ 1k: 0.510 | 2k: 0.183 | 4k: 0.140 | 8k: 0.040 | 12k: 0.023 | 16k: 0.016 | below 0.5: step 1500 | below 0.1: step 4500 | still improving at the end: no | NaN steps 40
+  M0 (CNN / U-Net (Cell 01 reference): 4 planes → U-Net with skips): 1,950,216 params | TEST rel-L2 0.0150 ± 0.0000 (seeds [0.015]) | NCC 0.9998 | SSIM 0.9996 | FA 0.35 ms | amp err 0.004 | LSD 22.20 dB | 31.1 min/run | 9.2 steps/s | early-stopped any: False | works: YES
+  M3 learning curve: val rel-L2 @ 1k: 1.001 | 2k: 1.000 | 4k: 0.397 | 8k: 0.135 | 12k: 0.103 | 16k: 0.095 | below 0.5: step 3500 | below 0.1: step 13000 | still improving at the end: no | NaN steps 20
+  M3 (Transformer: CNN encoder → 100 tokens (10×10, learned positi): 1,877,350 params | TEST rel-L2 0.0959 ± 0.0000 (seeds [0.0959]) | NCC 0.9944 | SSIM 0.9816 | FA 2.04 ms | amp err 0.024 | LSD 28.11 dB | 26.0 min/run | 11.1 steps/s | early-stopped any: False | works: YES
+  M4 learning curve: val rel-L2 @ 1k: 1.068 | 2k: 1.012 | 4k: 1.003 | 8k: 0.999 | 12k: 2.895 | 16k: 1.200 | below 0.5: not reached | below 0.1: not reached | still improving at the end: yes
+  M4 (Mamba-style selective SSM (S6, diagonal A, exact scan, bidir): 1,928,558 params | TEST rel-L2 0.9382 ± 0.0000 (seeds [0.9382]) | NCC 0.2319 | SSIM 0.8902 | FA 145.58 ms | amp err 0.830 | LSD 38.89 dB | 76.0 min/run | 3.1 steps/s | early-stopped any: True | works: NO
+  reference for the paired tests: M0 (lowest mean VALIDATION rel-L2 0.0157 at the zoo point; chosen on validation, compared on test)
+  paired M3 vs M0 (rel-L2, 500 test models): Δmean +0.0809 CI [+0.0776, +0.0841] | t p=6.36e-191 | Wilcoxon p=1.26e-83 | dz +2.17 | M3 lower on 0 % of models (Δ < 0 ⇒ M3 better than M0)
+  paired M4 vs M0 (rel-L2, 500 test models): Δmean +0.9232 CI [+0.9217, +0.9247] | t p=0.00e+00 | Wilcoxon p=1.26e-83 | dz +51.84 | M4 lower on 0 % of models (Δ < 0 ⇒ M4 better than M0)
+  baseline B0 (trivial: mean training gather per source): rel-L2 0.5283 | NCC 0.8426 | SSIM 0.9056 | FA 50.7 ms
+  baseline B1 (trivial: gather of the nearest training velocity model): rel-L2 0.3717 | NCC 0.9043 | SSIM 0.9439 | FA 6.8 ms
+
+==============================================================================================================
+SECTION 6 · TIER-2 GENERALISATION — zoo runs evaluated on ['CurveVel_A', 'FlatFault_A', 'CurveFault_A', 'FlatVel_B'] (file 1, 200 models each)
+==============================================================================================================
+  M0: Tier-1 rel-L2 0.0150 | CurveVel_A: rel-L2 0.1713 (ratio 11.39) NCC 0.9769 | FlatVel_B: rel-L2 0.2891 (ratio 19.23) NCC 0.9434 | generalises (ratio<2.0 & fault NCC>0.8): 0/1 runs | NOT evaluated (data missing): ['CurveFault_A', 'FlatFault_A']
+  M3: Tier-1 rel-L2 0.0959 | CurveVel_A: rel-L2 0.1611 (ratio 1.68) NCC 0.9782 | FlatVel_B: rel-L2 0.3713 (ratio 3.87) NCC 0.8864 | generalises (ratio<2.0 & fault NCC>0.8): 0/1 runs | NOT evaluated (data missing): ['CurveFault_A', 'FlatFault_A']
+  M4: Tier-1 rel-L2 0.9382 | CurveVel_A: rel-L2 0.9395 (ratio 1.00) NCC 0.2280 | FlatVel_B: rel-L2 0.9837 (ratio 1.05) NCC 0.0993 | generalises (ratio<2.0 & fault NCC>0.8): 0/1 runs | NOT evaluated (data missing): ['CurveFault_A', 'FlatFault_A']
+
+==============================================================================================================
+SECTION 7 · TIMING — inference of the zoo-size models (plan §8.7 surrogate half); Devito side NOT in this cell
+==============================================================================================================
+  M0 L (1,950,216 params) on cuda:0: batch   1: 5.07 ms (25.33 ms/model) | batch   5: 7.93 ms (7.93 ms/model) | batch 320: 224.13 ms (3.50 ms/model)
+  M3 L (1,877,350 params) on cuda:0: batch   1: 12.29 ms (61.47 ms/model) | batch   5: 10.08 ms (10.08 ms/model) | batch 320: 149.73 ms (2.34 ms/model)
+  M4 L (1,928,558 params) on cuda:0: batch   1: 58.36 ms (291.82 ms/model) | batch   5: 61.95 ms (61.95 ms/model) | batch 320: 259.77 ms (4.06 ms/model)
+
+==============================================================================================================
+SECTION 9 · RUN STATUS
+==============================================================================================================
+  data     : finished 52/56 | errors 2
+  test     : finished 1/1
+  run      : finished 3/3
+  tier2    : finished 3/3
+  timing   : finished 3/3
+  baseline : finished 1/1
+  ERROR process_FlatFault_A_n1: FileNotFoundError(2, 'No such file or directory')
+  ERROR process_CurveFault_A_n1: FileNotFoundError(2, 'No such file or directory')
+  this run: 63 done, 2 errors, 2 skipped, 0 loaded from cache | 79.9 min of 180 min budget | devices ['cuda:0', 'cuda:1'] | cache /kaggle/working/seismic_poc_cache_cell03/checkpoint.json | free disk 16.8 GB
+  STATUS: ERROR(s) — read the traceback above, fix, then RE-RUN THIS CELL (finished jobs are skipped)
+
+END OF RECORD 2026-12-04 17:39:04
+
+FULL RECORD FILE: /kaggle/working/CELL03_FULL_RECORD.txt (3,939 lines, 1.5 MB) — download it from the notebook Output panel; it contains everything (all JSON records, every validation step, all tables, the full report).
